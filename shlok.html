@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shlok Business</title>
+    <style>
+        :root {
+            --bg: #0f0f14;
+            --surface: #1c1c26;
+            --accent: #e50914;
+            --text: #f4f4f8;
+            --muted: #b0b0b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: radial-gradient(circle at top, rgba(229, 9, 20, 0.15), transparent 25%),
+                        linear-gradient(180deg, #0b0b11 0%, #12121b 100%);
+            color: var(--text);
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            padding: 32px 0;
+        }
+
+        .hero-copy {
+            max-width: 560px;
+        }
+
+        .hero-copy span {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(2.6rem, 4vw, 4.4rem);
+            line-height: 1.05;
+            margin: 0 0 18px;
+        }
+
+        .hero-copy p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin: 0 0 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 18px 40px rgba(229, 9, 20, 0.18);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-photo {
+            width: min(520px, 100%);
+            aspect-ratio: 4 / 5;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .hero-photo:hover img {
+            transform: scale(1.04);
+        }
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 26px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(229,9,20,0.3);
+            box-shadow: 0 24px 50px rgba(229,9,20,0.12);
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            line-height: 1;
+            margin: 0 0 14px;
+            color: #fff;
+        }
+
+        .price small {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-left: 8px;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.05;
+            margin: 0 0 10px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #d7d7e0;
+        }
+
+        .card li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .movie-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px auto 0;
+            width: 100%;
+        }
+
+        .movie-card img {
+            width: clamp(160px, 30%, 220px);
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .card.shervani {
+            background: rgba(229, 9, 20, 0.1);
+            border-color: rgba(229, 9, 20, 0.3);
+        }
+
+        .small-note {
+            margin-top: 28px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-copy {
+                width: 100%;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .page {
+                padding: 20px 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 24px;
+            }
+
+            .hero-copy {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .hero-photo {
+                width: 100%;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-copy h1 {
+                font-size: 2.4rem;
+            }
+
+            .pricing {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .card.shervani {
+                width: 100%;
+                margin: 0;
+            }
+
+            .card img {
+                width: 100%;
+                height: auto;
+            }
+
+            .movie-card {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .movie-card img {
+                width: min(100%, 220px);
+                height: 200px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <div class="hero-copy">
+                <span>Shlok Selection</span>
+                <h1></h1>
+                <p>01, Virpur, Gujarat 388260</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="https://maps.app.goo.gl/CzFTJXUHwiDL4Hvz7">open map</a>
+                    <a class="btn btn-secondary" href="mailto:contact@shlokbusiness.com">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="https://tse1.explicit.bing.net/th/id/OIP.ojuKcaYm3Pn6VMvEm04ajgHaJ4?w=750&h=1000&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Business Photo">
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="card">
+                <h3>Suit</h3>
+                <p class="price">₹4,999-7,999<small></small></p>
+                <p>Our Suit Quality performance is best</p>
+                <ul>
+                    <li>we also make :</li>
+                    <li>cotton suit </li>
+                    <li>velvet suit</li>
+                    <li>silk and polishter suit</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>jothpuri</h3>
+                <p class="price">₹3,999-7,999<small></small></p>
+                <p>make your own stylish jothpuri </p>
+                <ul>
+                    <li>normal work </li>
+                    <li>more work </li>
+                    <li>your choice</li>
+                </ul>
+            </div>
+            <div class="card" id="shervani">
+                <h3>shervani</h3>
+                <p class="price">₹8,999-15,999<small></small></p>
+                <p>our shervani build for comfort and style</p>
+                <ul>
+                    <li>dulha special </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP.BTYBfhTwCLLPxdQFt3vKvQHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Shlok Business Logo">
+            </div>
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP.jQy4NNYOm8L3s2O5pFvvLwHaKX?w=202&h=282&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Shlok Business Logo">
+            </div>
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP.NeGxWrQtah5hE4uzwiPgowHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Shlok Business Logo">
+            </div>
+        </section>
+
+        <p class="small-note">All prices shown in Indian Rupees (₹). Custom quotes available for one-time projects and long-term partnerships.</p>
+    </div>
+</body>
+</html>
